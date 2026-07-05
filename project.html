@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统能力 — 中医脉诊采集系统 中医脉诊数字化采集系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">🩺</span>
+      <span class="brand-text">中医脉诊采集系统</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="project.html" class="active">系统能力</a></li>
+      <li><a href="analysis.html">AI 未来</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>🔬 系统能力深度解析</h1>
+  <p class="subtitle">从传感器到波形：一套完整的脉象数字化采集分析系统</p>
+</header>
+
+<main class="main-content">
+
+  <!-- 一、设计目标 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🎯</span> 设计目标</h2>
+
+    <div class="info-box">
+      <div class="info-box-title">核心命题</div>
+      如何用现代传感器技术 + 软件工程，将中医"三部九候"脉诊过程转化为客观、可重复、可量化的数字信号采集与分析系统？
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1.5rem;">
+      <div class="feature-item" style="text-align:left; padding:1.5rem;">
+        <div class="feat-name" style="color:var(--color-primary);">目标一：精准采集</div>
+        <div class="feat-desc" style="margin-top:0.4rem;">同时采集寸关尺三个部位的静压力和脉搏波动信号，精度达到 mmHg 级别</div>
+      </div>
+      <div class="feature-item" style="text-align:left; padding:1.5rem;">
+        <div class="feat-name" style="color:var(--color-primary);">目标二：实时可视</div>
+        <div class="feat-desc" style="margin-top:0.4rem;">将传感器原始数据以直观波形实时呈现，让"指下感觉"变成"眼中图像"</div>
+      </div>
+      <div class="feature-item" style="text-align:left; padding:1.5rem;">
+        <div class="feat-name" style="color:var(--color-primary);">目标三：精密控制</div>
+        <div class="feat-desc" style="margin-top:0.4rem;">模拟中医"举按寻"手法，实现传感器对腕部施加压力的精准调控</div>
+      </div>
+      <div class="feature-item" style="text-align:left; padding:1.5rem;">
+        <div class="feat-name" style="color:var(--color-primary);">目标四：AI 就绪</div>
+        <div class="feat-desc" style="margin-top:0.4rem;">输出结构化数据，为后续大模型中医辨证分析提供标准化输入</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 二、系统架构 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🏗️</span> 系统架构</h2>
+
+    <p style="margin-bottom:1rem;">整个系统分为四层，从物理世界到数字世界，每层承担明确的职责：</p>
+
+    <div class="arch-diagram">
+┌──────────────────────────────────────────────────────────────┐
+│                     🖥️ 用户界面层                             │
+│   PyQt5 深色主题桌面应用                                     │
+│   ┌──────────┐  ┌──────────────────────────────┐             │
+│   │ 波形面板  │  │ 控制面板 (4个标签页)           │             │
+│   │ 寸｜关｜尺│  │ 设备管理 | 手动加压 | 自动 | 日志│            │
+│   └──────────┘  └──────────────────────────────┘             │
+├──────────────────────────────────────────────────────────────┤
+│                     🔄 数据通信层                             │
+│   SerialThread · 256000 bps · 自定义二进制帧协议              │
+│   帧同步 → 校验 → 解析 → 分发                                │
+├──────────────────────────────────────────────────────────────┤
+│                     🔌 硬件驱动层                             │
+│   CP210x USB-UART 桥接芯片 · Silicon Labs 官方驱动            │
+├──────────────────────────────────────────────────────────────┤
+│                     📡 传感采集层                             │
+│   HK-MX-23Y 三部加压型脉象采集模组                            │
+│   通道1 (寸脉 · CUN) │ 通道2 (关脉 · GUAN) │ 通道3 (尺脉 · CHI) │
+│   每通道独立采集：静压力 + 脉搏波                             │
+└──────────────────────────────────────────────────────────────┘</div>
+  </div>
+
+  <!-- 三、脉象三部 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🔄</span> 三部脉象——中医核心定位</h2>
+    <p style="margin-bottom:1rem;">中医脉诊的核心是"三部九候"：手腕桡动脉处分为寸、关、尺三个部位，每部位又有浮、中、沉三种取脉力度，共九种脉象信号。我们的系统完整实现了这一经典理论框架。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>部位</th><th>中医名称</th><th>对应脏腑</th><th>波形标识</th><th>测量指标</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>远端 (靠手)</strong></td><td>寸脉 (CUN)</td><td>心·肺 (上焦)</td><td><span style="color:#00FF80">●</span> 绿色</td><td>静压力 + 脉搏波</td></tr>
+          <tr><td><strong>中部</strong></td><td>关脉 (GUAN)</td><td>肝·胆 (中焦)</td><td><span style="color:#FFC800">●</span> 金色</td><td>静压力 + 脉搏波</td></tr>
+          <tr><td><strong>近端 (靠肘)</strong></td><td>尺脉 (CHI)</td><td>肾·膀胱 (下焦)</td><td><span style="color:#00C8FF">●</span> 青色</td><td>静压力 + 脉搏波</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">📖 为什么是三部？</div>
+      寸关尺分别对应人体上焦（心肺）、中焦（肝胆脾胃）、下焦（肾膀胱）——三部脉象的强弱、快慢、深浅差异，是中医判断病位、病性的关键依据。传统中医师靠三指同时感知，我们的传感器阵列实现了同等的空间分辨能力。
+    </div>
+  </div>
+
+  <!-- 四、通信协议 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">📡</span> 硬件通信——自定义二进制协议</h2>
+
+    <p style="margin-bottom:1rem;">为了让上位机与传感器稳定通信，我们根据 V2.2 技术手册实现了一套完整的串口通信协议。这不是简单的"发指令—收数据"，而是一套带校验、带帧同步、带错误处理的可靠通信体系。</p>
+
+    <h3 class="subsection-title">通信规格</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:1rem; margin:1rem 0;">
+      <div class="feature-item"><div class="feat-name">256,000 bps</div><div class="feat-desc">高速波特率</div></div>
+      <div class="feature-item"><div class="feat-name">8-N-1</div><div class="feat-desc">数据位·无校验·1停止位</div></div>
+      <div class="feature-item"><div class="feat-name">9 条指令</div><div class="feat-desc">覆盖全部设备操作</div></div>
+      <div class="feature-item"><div class="feat-name">校验和保护</div><div class="feat-desc">帧头到数据求和取低字节</div></div>
+    </div>
+
+    <h3 class="subsection-title">支持的设备指令</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>指令</th><th>功能</th><th>用途场景</th></tr></thead>
+        <tbody>
+          <tr><td><strong>启动/停止采样</strong></td><td>控制传感器数据上报</td><td>开始/结束脉象采集</td></tr>
+          <tr><td><strong>零点校准</strong></td><td>消除传感器静态偏移</td><td>每次使用前的传感器归零</td></tr>
+          <tr><td><strong>手动加压控制</strong></td><td>三通道独立加压/减压/停止</td><td>模拟中医"举按寻"取脉手法</td></tr>
+          <tr><td><strong>读取序列号/日期</strong></td><td>获取设备身份信息</td><td>设备管理与溯源</td></tr>
+          <tr><td><strong>传感器复位</strong></td><td>数字压力芯体复位</td><td>异常状态恢复</td></tr>
+          <tr><td><strong>读取零点值</strong></td><td>查询当前零点偏移</td><td>诊断与校准验证</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection-title">数据传输帧结构</h3>
+    <div class="protocol-frame">
+┌──────┬──────────┬────────┬────────┬────────────┬───────┐
+│ 帧头 │ 目标地址 │ 数据长度│ 控制字  │  数据内容   │ 校验和│
+│ 0xF0 │  1 byte  │ 1 byte │ 1 byte │  N bytes   │1 byte │
+└──────┴──────────┴────────┴────────┴────────────┴───────┘
+
+静压力 (mmHg) = 原始值 × 10 ÷ 133.322
+脉搏波 (Pa)   = 原始值 ÷ 10</div>
+  </div>
+
+  <!-- 五、GUI功能 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🖥️</span> 用户界面——四大功能模块</h2>
+
+    <p style="margin-bottom:1rem;">桌面应用采用深色科技风主题，左侧为三通道波形实时显示区，右侧为四标签页控制面板。</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:1.5rem;">
+
+      <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+        <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.5rem;">📋 设备管理</h3>
+        <ul style="line-height:2.2; color:var(--color-text-light); font-size:0.93rem;">
+          <li>串口自动检测 & 一键连接</li>
+          <li>设备序列号 / 出厂日期读取</li>
+          <li>零点校准 & 传感器复位</li>
+          <li>采样启停控制</li>
+          <li>首次使用引导提示</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+        <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.5rem;">🎮 手动加压</h3>
+        <ul style="line-height:2.2; color:var(--color-text-light); font-size:0.93rem;">
+          <li>三通道独立：加压 / 停止 / 减压</li>
+          <li>三通道同步一键控制</li>
+          <li>实时压力数值反馈</li>
+          <li>指令调试面板</li>
+          <li>模拟中医"举按寻"手法</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+        <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.5rem;">🤖 自动加压</h3>
+        <ul style="line-height:2.2; color:var(--color-text-light); font-size:0.93rem;">
+          <li>目标压力 50-200 mmHg 可设</li>
+          <li>上位机 PID 闭环控制</li>
+          <li>±2 mmHg 精度自动停靠</li>
+          <li>实时进度条显示</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+        <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.5rem;">📝 运行日志</h3>
+        <ul style="line-height:2.2; color:var(--color-text-light); font-size:0.93rem;">
+          <li>带毫秒级时间戳</li>
+          <li>所有指令/数据帧完整记录</li>
+          <li>错误与超载告警</li>
+          <li>一键清空</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h3 class="subsection-title" style="margin-top:2rem;">波形显示特性</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:1rem;">
+      <div class="feature-item"><div class="feat-icon">📊</div><div class="feat-name">500数据点</div><div class="feat-desc">滑动窗口实时刷新</div></div>
+      <div class="feature-item"><div class="feat-icon">⚡</div><div class="feat-name">20 fps</div><div class="feat-desc">50ms刷新间隔</div></div>
+      <div class="feature-item"><div class="feat-icon">📐</div><div class="feat-name">自动归一化</div><div class="feat-desc">自适应Y轴缩放</div></div>
+      <div class="feature-item"><div class="feat-icon">🌐</div><div class="feat-name">网格参考线</div><div class="feat-desc">深色背景+网格</div></div>
+      <div class="feature-item"><div class="feat-icon">⚠️</div><div class="feat-name">超载警告</div><div class="feat-desc">红色标识+日志告警</div></div>
+    </div>
+  </div>
+
+  <!-- 六、自动加压算法 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🎯</span> PID 自动加压——模拟"举按寻"</h2>
+
+    <p>中医脉诊讲究"浮中沉"三种取脉力度——轻按得浮脉、中取得中脉、重按得沉脉。我们通过 PID 闭环控制算法，让传感器自动寻找并维持在目标压力，实现了这一经典手法的自动化。</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin:1.5rem 0;">
+      <div class="feature-item">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-name">目标压力范围</div>
+        <div class="feat-desc">50 – 200 mmHg</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">✅</div>
+        <div class="feat-name">稳态精度</div>
+        <div class="feat-desc">± 2 mmHg</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">⏱️</div>
+        <div class="feat-name">控制周期</div>
+        <div class="feat-desc">300 ms</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">🔀</div>
+        <div class="feat-name">三通道模式</div>
+        <div class="feat-desc">独立/同步可选</div>
+      </div>
+    </div>
+
+    <div class="info-box tip">
+      <div class="info-box-title">💡 为什么是 PID？</div>
+      每个通道独立运行 PID 逻辑：实时比较当前压力与目标压力的差距，自动决定加压或减压，误差小于 2 mmHg 时自动停止。三通道可独立设定不同目标，模拟中医"三部不同力度"的诊脉手法。
+    </div>
+  </div>
+
+  <!-- 七、使用流程 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🚀</span> 完整使用流程</h2>
+    <ol class="flow-steps">
+      <li><strong>安装驱动</strong> — CP210 USB 驱动 (支持 Win10/11)</li>
+      <li><strong>连接硬件</strong> — HK-MX-23Y 传感器接入 USB</li>
+      <li><strong>启动程序</strong> — 运行 pulse_pc.py，自动检测串口</li>
+      <li><strong>连接设备</strong> — 选择串口，一键连接</li>
+      <li><strong>零点校准</strong> — 确保传感器无外力，消除静态偏移</li>
+      <li><strong>减压归位</strong> — 传感头回到初始位置</li>
+      <li><strong>佩戴设备</strong> — 固定到手腕寸关尺三部位</li>
+      <li><strong>加压取脉</strong> — 手动或自动加压至目标压力</li>
+      <li><strong>开始采样</strong> — 实时波形显示，数据采集开始</li>
+    </ol>
+  </div>
+
+  <!-- 八、项目文件 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">📦</span> 交付物清单</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>文件</th><th>类型</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>pulse_pc.py</strong></td><td>Python 源码</td><td>主程序，1160行完整实现</td></tr>
+          <tr><td><strong>HK-MX-23Y 技术手册 V2.2</strong></td><td>PDF 文档</td><td>硬件通信协议与规格说明书</td></tr>
+          <tr><td><strong>CP210 驱动程序包</strong></td><td>USB 驱动</td><td>支持 Windows 10 和 11</td></tr>
+          <tr><td><strong>驱动安装教程视频</strong></td><td>MP4 视频</td><td>驱动安装和控件运行演示</td></tr>
+          <tr><td><strong>hkSenDemo.exe</strong></td><td>官方测试工具</td><td>硬件功能验证程序</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 九、关键技术参数 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">⚙️</span> 关键技术参数</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+      <div class="feature-item"><div class="feat-name">256,000 bps</div><div class="feat-desc">串口波特率</div></div>
+      <div class="feature-item"><div class="feat-name">20 fps</div><div class="feat-desc">波形刷新率</div></div>
+      <div class="feature-item"><div class="feat-name">500 点</div><div class="feat-desc">滑动窗口大小</div></div>
+      <div class="feature-item"><div class="feat-name">±2 mmHg</div><div class="feat-desc">自动加压精度</div></div>
+      <div class="feature-item"><div class="feat-name">300 ms</div><div class="feat-desc">PID 控制周期</div></div>
+      <div class="feature-item"><div class="feat-name">50-200 mmHg</div><div class="feat-desc">目标压力范围</div></div>
+      <div class="feature-item"><div class="feat-name">3 通道</div><div class="feat-desc">寸·关·尺同步</div></div>
+      <div class="feature-item"><div class="feat-name">9 条指令</div><div class="feat-desc">完整设备控制</div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>中医脉诊采集系统</strong> · 让千年脉诊智慧遇见数字时代</p>
+</footer>
+
+</body>
+</html>

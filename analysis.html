@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 未来 — 中医脉诊采集系统 中医脉诊数字化采集系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">🩺</span>
+      <span class="brand-text">中医脉诊采集系统</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="project.html">系统能力</a></li>
+      <li><a href="analysis.html" class="active">AI 未来</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>🚀 AI 集成路线图</h1>
+  <p class="subtitle">从波形信号到中医辨证——让大模型看懂脉象</p>
+</header>
+
+<main class="main-content">
+
+  <!-- 愿景 -->
+  <div class="content-section" style="text-align:center;">
+    <h2 class="section-title" style="justify-content:center; border-bottom:none; margin-bottom:1.5rem;">
+      <span class="icon">🔮</span> 愿景
+    </h2>
+    <p style="font-size:1.3rem; line-height:2.2; max-width:700px; margin:0 auto; font-family:var(--font-heading);">
+      "当传感器替代了医师的三指，<br>当波形图呈现在屏幕上，<br>下一步就是——<br><strong style="color:var(--color-primary); font-size:1.4rem;">让 AI 成为那位经验丰富的老中医。</strong>"
+    </p>
+  </div>
+
+  <hr style="border:none; border-top:3px double var(--color-accent); margin:2rem 0;">
+
+  <!-- 已完成与待完成 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">📍</span> 现状：已打好的基础</h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin:1.5rem 0;">
+      <div style="background:#F0F7F0; border:1px solid #C8E6C9; border-radius:var(--radius); padding:1.5rem;">
+        <h3 style="font-family:var(--font-heading); color:var(--color-success); margin-bottom:0.8rem;">✅ 已实现</h3>
+        <ul style="line-height:2.2; color:var(--color-text); font-size:0.93rem;">
+          <li>三通道原始波形实时采集</li>
+          <li>静压力 (mmHg) + 脉搏波 (Pa) 双指标</li>
+          <li>500点滑动窗口历史数据</li>
+          <li>20fps 高频率采样</li>
+          <li>完整的设备控制链路</li>
+          <li>带时间戳的运行日志</li>
+        </ul>
+      </div>
+      <div style="background:#FDF3E0; border:1px solid #FFECB3; border-radius:var(--radius); padding:1.5rem;">
+        <h3 style="font-family:var(--font-heading); color:var(--color-warning); margin-bottom:0.8rem;">🔲 待建设</h3>
+        <ul style="line-height:2.2; color:var(--color-text); font-size:0.93rem;">
+          <li>脉象特征自动提取引擎</li>
+          <li>结构化数据 (JSON) 导出</li>
+          <li>大模型 API 对接 (Claude/GPT)</li>
+          <li>GUI 内置 "AI诊断" 面板</li>
+          <li>多次采集历史对比分析</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三步路线 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🗺️</span> AI 集成三步路线</h2>
+
+    <div style="margin:2rem 0;">
+
+      <!-- Step 1 -->
+      <div style="display:flex; gap:1.5rem; margin-bottom:2.5rem; align-items:flex-start;">
+        <div style="flex-shrink:0; width:56px; height:56px; background:var(--color-primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-family:var(--font-heading); font-size:1.5rem; font-weight:900;">1</div>
+        <div style="flex:1; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+          <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.8rem;">特征提取 —— 从波形到"脉象描述"</h3>
+          <p style="color:var(--color-text-light); line-height:1.8; margin-bottom:1rem;">
+            在采集程序中内置 <strong>PulseFeatureExtractor</strong> 引擎，对三通道波形进行实时分析，自动输出中医脉象核心特征：
+          </p>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.8rem;">
+            <div class="feature-item"><div class="feat-icon">💓</div><div class="feat-name">脉率</div><div class="feat-desc">峰值检测 → BPM<br>迟脉(&lt;60) / 数脉(&gt;90)</div></div>
+            <div class="feature-item"><div class="feat-icon">📍</div><div class="feat-name">脉位</div><div class="feat-desc">平均静压力 →<br>浮脉 / 中脉 / 沉脉</div></div>
+            <div class="feature-item"><div class="feat-icon">💪</div><div class="feat-name">脉力</div><div class="feat-desc">振幅分析 →<br>虚脉 / 实脉 / 正常</div></div>
+            <div class="feature-item"><div class="feat-icon">〰️</div><div class="feat-name">脉形</div><div class="feat-desc">波形平滑度 →<br>滑脉 / 涩脉 / 正常</div></div>
+          </div>
+
+          <p style="color:var(--color-text-muted); font-size:0.85rem; margin-top:0.8rem;">
+            技术路线：scipy.signal.find_peaks 峰值检测 + numpy 统计分析 + 中医阈值映射
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="display:flex; gap:1.5rem; margin-bottom:2.5rem; align-items:flex-start;">
+        <div style="flex-shrink:0; width:56px; height:56px; background:var(--color-accent); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-family:var(--font-heading); font-size:1.5rem; font-weight:900;">2</div>
+        <div style="flex:1; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+          <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.8rem;">结构化输出 —— 给 AI 可理解的数据</h3>
+          <p style="color:var(--color-text-light); line-height:1.8; margin-bottom:1rem;">
+            将三通道特征封装为标准化 JSON，包含元数据（设备型号、时间戳、采样率）、每通道特征值、以及原始波形采样快照。这个 JSON 就是"AI 能看懂的中医脉案"。
+          </p>
+
+          <div class="info-box">
+            <div class="info-box-title">📋 输出数据结构</div>
+            设备元信息 → 寸脉特征 → 关脉特征 → 尺脉特征 → 波形采样快照 → 三部分析对比
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="display:flex; gap:1.5rem; margin-bottom:2.5rem; align-items:flex-start;">
+        <div style="flex-shrink:0; width:56px; height:56px; background:var(--color-primary-light); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-family:var(--font-heading); font-size:1.5rem; font-weight:900;">3</div>
+        <div style="flex:1; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius); padding:1.5rem;">
+          <h3 style="font-family:var(--font-heading); color:var(--color-primary); margin-bottom:0.8rem;">AI 辨证 —— 大模型给出中医诊断</h3>
+          <p style="color:var(--color-text-light); line-height:1.8; margin-bottom:1rem;">
+            将 JSON 数据发送给 Claude 或 GPT-4o，配合中医脉诊知识库的 system prompt，让 AI 以"资深中医脉诊专家"的角色进行辨证分析。
+          </p>
+
+          <div style="background:var(--color-bg-alt); border-radius:var(--radius); padding:1rem; margin-top:0.8rem;">
+            <p style="font-family:var(--font-heading); color:var(--color-primary); font-weight:700;">AI 输出内容：</p>
+            <ul style="line-height:2.2; font-size:0.93rem; color:var(--color-text-light);">
+              <li>寸关尺三部各自的脉象特征解读</li>
+              <li>三部之间的协调性与差异性分析</li>
+              <li>综合中医脉诊理论的辨证结论</li>
+              <li>可能的健康建议与调理方向</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 多模态方案 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">👁️</span> 附加方案：视觉 AI 直接"看"波形</h2>
+
+    <p style="line-height:1.8; margin-bottom:1rem;">
+      除了结构化数据路径，我们还设计了<strong>多模态视觉分析</strong>方案：直接从 PyQt5 界面截取三通道波形图，通过 Claude Vision 或 GPT-4o 的视觉能力进行分析。这种方案更直观，适合快速演示和概念验证。
+    </p>
+
+    <div class="arch-diagram" style="text-align:center;">
+┌──────────────┐     ┌──────────────────┐     ┌──────────────┐
+│  Qt 波形截图  │ ──▶ │  Base64 图片编码  │ ──▶ │  Claude Vision│
+│  (PNG 导出)  │     │  (API 传输)       │     │  分析结果     │
+└──────────────┘     └──────────────────┘     └──────────────┘</div>
+
+    <div class="info-box tip">
+      <div class="info-box-title">💡 双路径策略</div>
+      <strong>文本路径</strong>（特征提取 + JSON + API）：精度高、可复现、适合临床；<br>
+      <strong>视觉路径</strong>（截图 + 多模态模型）：门槛低、演示性强、适合快速验证。
+    </div>
+  </div>
+
+  <!-- 需要先修复的问题 -->
+  <hr style="border:none; border-top:3px double var(--color-accent); margin:3rem 0;">
+
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">🔧</span> 当前阶段：通信调试与波形验证</h2>
+
+    <p style="margin-bottom:1rem;">在进入 AI 集成之前，首先要确保底层数据采集的可靠性。通过逐行审查源码，我们已定位了可能影响波形显示的若干关键点：</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin:1.5rem 0;">
+
+      <div class="info-box danger">
+        <div class="info-box-title">🔴 优先级最高</div>
+        <strong>校验和算法兼容性</strong>：V2.2 手册的校验和范围可能与实际硬件不一致，导致有效数据帧被静默丢弃。已制定三种校验方式的对比测试方案。
+      </div>
+
+      <div class="info-box warning">
+        <div class="info-box-title">🟡 需要验证</div>
+        <strong>字节序与换算系数</strong>：传感器的数据字节序（大端/小端）和压力换算系数需要与实物对比确认，已制定原始数据诊断脚本。
+      </div>
+
+    </div>
+
+    <h3 class="subsection-title">诊断策略</h3>
+    <ol style="line-height:2.2; margin-left:1.5rem; color:var(--color-text-light);">
+      <li><strong>硬件验证</strong>：先用官方 hkSenDemo.exe 确认传感器硬件本身正常工作</li>
+      <li><strong>原始数据抓取</strong>：运行独立诊断脚本，直接打印所有收到的原始十六进制字节</li>
+      <li><strong>协议对比</strong>：将实际收到的帧与 V2.2 手册逐字段对比，定位差异</li>
+      <li><strong>快速修复</strong>：在 GUI 日志面板中实时显示每帧的解析过程，问题一目了然</li>
+    </ol>
+  </div>
+
+  <!-- 终极目标 -->
+  <div class="content-section" style="text-align:center;">
+    <h2 class="section-title" style="justify-content:center; border-bottom:none; margin-bottom:1.5rem;">
+      <span class="icon">🏁</span> 终极目标
+    </h2>
+    <div style="background:linear-gradient(135deg, var(--color-primary) 0%, #6B1422 100%); color:#FFF; border-radius:var(--radius); padding:2.5rem; max-width:700px; margin:0 auto;">
+      <p style="font-family:var(--font-heading); font-size:1.2rem; line-height:2.2; letter-spacing:2px;">
+        硬件传感器 → 数据采集 → 特征提取 →<br>
+        <strong style="font-size:1.5rem; color:var(--color-accent-light);">AI 中医辨证分析</strong><br>
+        → 诊断报告 → 健康建议<br><br>
+        <span style="font-size:0.95rem; opacity:0.85;">打造从"传感器到诊断"的<br>完整中医脉诊数字化闭环</span>
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>中医脉诊采集系统</strong> · 让千年脉诊智慧遇见数字时代</p>
+</footer>
+
+</body>
+</html>

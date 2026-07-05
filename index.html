@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中医脉诊采集系统 — 中医脉诊数字化采集系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">🩺</span>
+      <span class="brand-text">中医脉诊采集系统</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="project.html">系统能力</a></li>
+      <li><a href="analysis.html">AI 未来</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>🩺 让脉诊走向数字化</h1>
+    <p class="subtitle">HK-MX-23Y 三部脉象采集系统</p>
+    <p class="tagline">
+      将千年中医脉诊智慧，转化为实时、可视、可量化的数字信号<br>
+      寸 · 关 · 尺 三部同步采集，AI 辅助辨证分析
+    </p>
+    <span class="brand-badge">中 医 脉 诊</span>
+  </div>
+</section>
+
+<main class="main-content">
+
+  <!-- 价值主张 -->
+  <div class="content-section" style="text-align:center;">
+    <h2 class="section-title" style="justify-content:center; border-bottom:none; margin-bottom:2rem;">
+      <span class="icon">🎯</span> 我们要解决什么问题
+    </h2>
+
+    <div class="feature-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="feature-item" style="text-align:left; padding:1.8rem;">
+        <div class="feat-icon">👆</div>
+        <div class="feat-name">中医脉诊依赖个人经验</div>
+        <div class="feat-desc" style="margin-top:0.5rem; line-height:1.8;">
+          传统脉诊高度依赖医师指感与经验积累，"心中了了，指下难明"。不同医师对同一脉象的判断可能完全不同。
+        </div>
+      </div>
+      <div class="feature-item" style="text-align:left; padding:1.8rem;">
+        <div class="feat-icon">📝</div>
+        <div class="feat-name">缺乏可量化的客观数据</div>
+        <div class="feat-desc" style="margin-top:0.5rem; line-height:1.8;">
+          脉象特征（浮沉迟数虚实滑涩）缺少数字化的客观记录手段，无法进行历史对比、远程会诊和统计分析。
+        </div>
+      </div>
+      <div class="feature-item" style="text-align:left; padding:1.8rem;">
+        <div class="feat-icon">🔗</div>
+        <div class="feat-name">脉诊与AI时代脱节</div>
+        <div class="feat-desc" style="margin-top:0.5rem; line-height:1.8;">
+          大语言模型已能辅助医学诊断，但中医脉诊数据缺少数字化桥梁，无法接入 AI 分析体系。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 解决方案概览 -->
+  <div class="content-section" style="text-align:center;">
+    <h2 class="section-title" style="justify-content:center; border-bottom:none; margin-bottom:2rem;">
+      <span class="icon">💡</span> 我们的方案
+    </h2>
+
+    <div class="arch-diagram" style="text-align:center; font-size:0.9rem; line-height:2;">
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│   HK-MX-23Y 传感器  ──▶  Python 采集程序  ──▶  实时波形     │
+│   (寸·关·尺 三通道)       (PyQt5 桌面应用)       (20帧/秒)   │
+│                                                             │
+│                           ──▶  特征提取  ──▶  AI 辨证分析    │
+│                                (脉位/脉力/脉率/脉形)  (Claude API)  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</div>
+  </div>
+
+  <!-- 核心能力 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">⚡</span> 系统核心能力</h2>
+
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feat-icon">📡</div>
+        <div class="feat-name">三通道同步采集</div>
+        <div class="feat-desc">寸脉、关脉、尺脉——中医三部九候，同时采集静压力与脉搏波信号</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">📊</div>
+        <div class="feat-name">实时波形可视化</div>
+        <div class="feat-desc">深色主题三窗口波形，500点滑动窗口，20fps实时刷新，自动归一化</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">🎛️</div>
+        <div class="feat-name">精密压力控制</div>
+        <div class="feat-desc">手动独立加压 + 上位机PID自动加压，50-200 mmHg，±2 mmHg 精度</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-name">完整设备管理</div>
+        <div class="feat-desc">序列号/出厂日期读取、零点校准、传感器复位、超载检测与警告</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">💾</div>
+        <div class="feat-name">运行日志追溯</div>
+        <div class="feat-desc">带时间戳的完整运行日志，每一帧数据的收发、每一道指令的下达均有记录</div>
+      </div>
+      <div class="feature-item">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-name">AI 分析预留</div>
+        <div class="feat-desc">已设计完整的脉象特征提取引擎与大模型集成方案，数据可直接对接Claude API</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <div class="card-grid">
+    <a href="project.html" class="card">
+      <div class="card-icon">🔬</div>
+      <h3>深入了解系统能力</h3>
+      <p>硬件架构、通信协议、GUI 设计、PID 自动加压算法、完整使用流程。</p>
+      <span class="card-arrow">查看详情 →</span>
+    </a>
+    <a href="analysis.html" class="card">
+      <div class="card-icon">🚀</div>
+      <h3>AI 集成路线图</h3>
+      <p>从特征提取到大模型辨证：浮沉迟数虚实滑涩的数字化路径。</p>
+      <span class="card-arrow">探索未来 →</span>
+    </a>
+  </div>
+
+  <!-- 项目概况 -->
+  <div class="content-section">
+    <h2 class="section-title"><span class="icon">📦</span> 项目概况</h2>
+    <div class="table-wrapper">
+      <table>
+        <tbody>
+          <tr><td style="width:140px;"><strong>主程序</strong></td><td>pulse_pc.py — 1160行 Python 代码</td></tr>
+          <tr><td><strong>用户界面</strong></td><td>PyQt5 深色主题桌面应用，1400×900 分辨率</td></tr>
+          <tr><td><strong>硬件平台</strong></td><td>HK-MX-23Y 三部加压型脉象采集模组 V2.2</td></tr>
+          <tr><td><strong>通信方式</strong></td><td>USB 串口 (CP210x)，256000 bps 高速传输</td></tr>
+          <tr><td><strong>运行环境</strong></td><td>Windows 10/11 · Python 3.x</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>中医脉诊采集系统</strong> · 让千年脉诊智慧遇见数字时代</p>
+  <p style="margin-top:0.3rem;">HK-MX-23Y 脉象采集模组 · Python + PyQt5 · AI 辅助诊断</p>
+</footer>
+
+</body>
+</html>
